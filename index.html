@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Numerology Software</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary-green: #1b5e20;
+            --light-green: #e8f5e9;
+            --accent-green: #2e7d32;
+            --text-color: #0d2e0f;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f1f8e9; display: flex; justify-content: center; padding: 15px; margin: 0; }
+        
+        .main-card { 
+            background: #fff; 
+            width: 100%; 
+            max-width: 600px; 
+            padding: 25px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+            border: 3px solid var(--primary-green);
+        }
+
+        h2 { text-align: center; color: var(--primary-green); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .dob-container { background: var(--light-green); padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: center; border: 1px solid var(--accent-green); }
+        .dob-inputs { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+        .dob-inputs input { 
+            width: 70px; padding: 12px; 
+            border: 2px solid var(--primary-green); 
+            border-radius: 8px; text-align: center; 
+            font-weight: bold; font-size: 18px; 
+        }
+
+        .loshu-wrapper { display: flex; justify-content: center; margin-bottom: 25px; }
+        .loshu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 320px; background: var(--primary-green); padding: 8px; border-radius: 12px; }
+        .cell { height: 95px; background: white; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; border: 1px solid #bbb; }
+        .cell span { font-size: 24px; color: #000; letter-spacing: 2px; }
+        .planet-name { font-size: 10px; color: #444; margin-top: 5px; font-weight: normal; }
+        
+        .wood { background-color: #a5d6a7 !important; } 
+        .fire { background-color: #ef9a9a !important; } 
+        .earth { background-color: #fff59d !important; } 
+        .metal { background-color: #eeeeee !important; } 
+        .water { background-color: #90caf9 !important; } 
+
+        .name-section { margin-bottom: 15px; padding: 15px; background: var(--light-green); border-radius: 12px; border: 1px solid var(--accent-green); }
+        label { font-weight: bold; color: var(--primary-green); display: block; margin-bottom: 10px; }
+        
+        .letter-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; }
+        .letter-box { display: flex; flex-direction: column; align-items: center; }
+        
+        .char-input { 
+            width: 38px; height: 38px; 
+            text-align: center; font-size: 20px; font-weight: bold; 
+            border: 2px solid var(--accent-green); border-radius: 8px; 
+            text-transform: uppercase;
+            color: var(--primary-green);
+        }
+
+        .num-label { font-size: 13px; color: #b71c1c; font-weight: bold; height: 18px; margin-top: 3px; }
+        .sub-total { text-align: right; font-weight: bold; color: var(--primary-green); font-size: 14px; margin-top: 5px; }
+
+        .button-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+        .btn-calc { flex: 2; padding: 16px; background: var(--primary-green); color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 18px; cursor: pointer; transition: 0.3s; }
+        .btn-clear { flex: 1; padding: 16px; background: #c62828; color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        .btn-pdf { width: 100%; padding: 16px; background: #0277bd; color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 18px; cursor: pointer; margin-top: 10px; display: none; }
+
+        .result-panel { margin-top: 25px; display: none; padding: 20px; background: #e8f5e9; border-radius: 15px; border: 3px solid var(--primary-green); text-align: center; }
+        .res-line { font-size: 18px; margin: 8px 0; color: #222; border-bottom: 1px dashed #a5d6a7; padding-bottom: 5px; }
+        .res-val { font-weight: bold; color: var(--primary-green); font-size: 22px; }
+
+        .yog-box { margin-top: 20px; padding: 15px; background: #fffde7; border-radius: 12px; border: 2px solid #fbc02d; display: none; text-align: left; }
+        .yog-box h3 { margin: 0 0 10px 0; color: #f57f17; text-align: center; border-bottom: 1px solid #fbc02d; padding-bottom: 5px; }
+        .yog-item { font-weight: bold; color: #333; margin-bottom: 5px; display: block; }
+
+        /* Impact Box Style */
+        .impact-box { margin-top: 20px; padding: 15px; background: #fff3e0; border-radius: 12px; border: 2px solid #ff9800; display: none; text-align: left; }
+        .impact-box h3 { margin: 0 0 10px 0; color: #e65100; text-align: center; border-bottom: 1px solid #ffcc80; padding-bottom: 5px; }
+        .impact-item { font-size: 14px; margin-bottom: 12px; color: #333; line-height: 1.5; border-bottom: 1px solid #ffe0b2; padding-bottom: 8px; }
+
+        .remedy-box { margin-top: 20px; padding: 15px; background: #fce4ec; border-radius: 12px; border: 2px solid #e91e63; display: none; text-align: left; }
+        .remedy-box h3 { margin: 0 0 10px 0; color: #c2185b; text-align: center; border-bottom: 1px solid #f8bbd0; padding-bottom: 5px; }
+        .rem-item { font-size: 14px; margin-bottom: 12px; color: #333; line-height: 1.5; border-bottom: 1px solid #f8bbd0; padding-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="main-card" id="pdf-container">
+    <h2>Numerology Software</h2>
+
+    <div class="dob-container">
+        <label>Date of Birth (DOB)</label>
+        <div class="dob-inputs">
+            <input type="number" id="day" placeholder="DD" oninput="autoTab(this, 'month', 2)">
+            <input type="number" id="month" placeholder="MM" oninput="autoTab(this, 'year', 2)">
+            <input type="number" id="year" placeholder="YYYY" oninput="autoTab(this, null, 4)">
+        </div>
+    </div>
+
+    <div class="loshu-wrapper">
+        <div class="loshu-grid">
+            <div class="cell wood" id="cell4"><span></span><div class="planet-name">Rahu (4)</div></div>
+            <div class="cell fire" id="cell9"><span></span><div class="planet-name">Mars (9)</div></div>
+            <div class="cell earth" id="cell2"><span></span><div class="planet-name">Moon (2)</div></div>
+            <div class="cell wood" id="cell3"><span></span><div class="planet-name">Jupiter (3)</div></div>
+            <div class="cell earth" id="cell5"><span></span><div class="planet-name">Mercury (5)</div></div>
+            <div class="cell metal" id="cell7"><span></span><div class="planet-name">Ketu (7)</div></div>
+            <div class="cell earth" id="cell8"><span></span><div class="planet-name">Saturn (8)</div></div>
+            <div class="cell water" id="cell1"><span></span><div class="planet-name">Sun (1)</div></div>
+            <div class="cell metal" id="cell6"><span></span><div class="planet-name">Venus (6)</div></div>
+        </div>
+    </div>
+
+    <div class="name-section">
+        <label>First Name</label>
+        <div id="first-name-boxes" class="letter-container"></div>
+        <div class="sub-total" id="total1">Total: 0</div>
+    </div>
+    <div class="name-section">
+        <label>Middle Name</label>
+        <div id="middle-name-boxes" class="letter-container"></div>
+        <div class="sub-total" id="total2">Total: 0</div>
+    </div>
+    <div class="name-section">
+        <label>Last Name</label>
+        <div id="last-name-boxes" class="letter-container"></div>
+        <div class="sub-total" id="total3">Total: 0</div>
+    </div>
+
+    <div class="button-group">
+        <button class="btn-calc" onclick="calculate()">Calculate All</button>
+        <button class="btn-clear" onclick="clearData()">Clear All</button>
+        <button class="btn-pdf" id="pdf-btn" onclick="generatePDF()">Download FULL Report (PDF)</button>
+    </div>
+
+    <div id="resultBox" class="result-panel">
+        <div class="res-line">Driver (Moolank): <span id="res-d" class="res-val"></span></div>
+        <div class="res-line">Destiny (Bhagyank): <span id="res-b" class="res-val"></span></div>
+        <div class="res-line">Name Total (Compound): <span id="res-name-comp" class="res-val"></span></div>
+        <div class="res-line">Name Single Digit: <span id="res-n" class="res-val"></span></div>
+    </div>
+
+    <div id="yogBox" class="yog-box">
+        <h3>Kundali Analysis (Yog)</h3>
+        <div id="yogList"></div>
+    </div>
+
+    <div id="impactBox" class="impact-box">
+        <h3>Impact of Missing Numbers (मिसिंग नंबर का प्रभाव)</h3>
+        <div id="impactList"></div>
+    </div>
+
+    <div id="remedyBox" class="remedy-box">
+        <h3>Missing Number Remedies (उपाय)</h3>
+        <div id="remedyList"></div>
+    </div>
+</div>
+
+<script>
+    const chart = {'A':1,'I':1,'J':1,'Q':1,'Y':1,'B':2,'K':2,'R':2,'C':3,'G':3,'L':3,'S':3,'D':4,'M':4,'T':4,'E':5,'H':5,'N':5,'X':5,'U':6,'V':6,'W':6,'O':7,'Z':7,'F':8,'P':8};
+    
+    const impacts = {
+        1: "<b>नंबर 1 मिसिंग होने का प्रभाव:</b> लो शु ग्रिड में नंबर 1 'जल तत्व' और 'उत्तर दिशा' का प्रतिनिधित्व करता है।<br>• भाव व्यक्त करने में कठिनाई: मन की बात स्पष्ट रूप से रखने में हिचकिचाहट।<br>• आत्मविश्वास की कमी: खुद की क्षमताओं पर संदेह करना।<br>• करियर में अस्थिरता: सही दिशा चुनने में संघर्ष करना पड़ सकता है।",
+        2: "<b>नंबर 2 मिसिंग होने का प्रभाव:</b><br>• धैर्य की कमी: जल्दीबाजी में निर्णय लेना।<br>• भावनात्मक असंतुलन: भावनाओं पर नियंत्रण रखने में मुश्किल और तनाव।<br>• रिश्तों में चुनौतियां: पार्टनर के साथ तालमेल बिठाने में दिक्कत आ सकती है।",
+        3: "<b>नंबर 3 मिसिंग होने का प्रभाव:</b><br>• एकाग्रता की कमी: किसी एक चीज़ पर ध्यान केंद्रित करने में कठिनाई।<br>• सीखने में बाधा: नई चीज़ों को सीखने या उच्च शिक्षा में रुकावटें।<br>• पारिवारिक मतभेद: बड़ों या पिता के साथ वैचारिक मतभेद हो सकते हैं।",
+        4: "<b>नंबर 4 मिसिंग होने का प्रभाव:</b><br>• अव्यवस्थित जीवन: काम को व्यवस्थित तरीके से करने में कठिनाई और टालने की आदत।<br>• धन संचय में बाधा: पैसा बचा पाना या सही निवेश करना बड़ी चुनौती।<br>• अचानक नुकसान: जीवन में अप्रत्याशित खर्चे या आर्थिक झटके लग सकते हैं।",
+        5: "<b>नंबर 5 मिसिंग होने का प्रभाव:</b><br>• जीवन में असंतुलन: करियर या निजी जीवन में स्थिरता पाने के लिए संघर्ष।<br>• निर्णय लेने में भटकाव: व्यक्ति अक्सर भ्रमित रहता है और सही फैसला नहीं ले पाता।<br>• व्यापारिक समझ की कमी: बिजनेस या वित्तीय मामलों में अक्सर नुकसान उठाना पड़ता है।",
+        6: "<b>नंबर 6 मिसिंग होने का प्रभाव:</b><br>• भौतिक सुखों में कमी: विलासिता की वस्तुएं पाने के लिए बहुत अधिक मेहनत।<br>• पारिवारिक सहयोग की कमी: जीवनसाथी या बच्चों के साथ गर्मजोशी की कमी।<br>• अवसरों का अभाव: सुनहरे अवसर बार-बार हाथ से निकल सकते हैं।",
+        7: "<b>नंबर 7 मिसिंग होने का प्रभाव:</b><br>• सीखने में अरुचि: अपनी गलतियों से सीखने में कठिनाई, एक ही गलती दोहराना।<br>• संतान सुख में बाधा: संतान प्राप्ति में देरी या बच्चों के साथ मतभेद।<br>• अकेलापन: भीड़ में भी खुद को अकेला महसूस करना।",
+        8: "<b>नंबर 8 मिसिंग होने का प्रभाव:</b><br>• एकाग्रता की कमी: पढ़ाई या नई चीज़ों को सीखने में बहुत मेहनत।<br>• निर्णय लेने में जल्दबाजी: बिना सोचे-समझे फैसले लेना।<br>• धन संचय में कठिनाई: पैसा बचाना या सही निवेश करना मुश्किल।",
+        9: "<b>नंबर 9 मिसिंग होने का प्रभाव:</b><br>• पहचान की कमी: कड़ी मेहनत के बाद भी वह श्रेय या क्रेडिट न मिल पाना।<br>• उत्साह की कमी: जीवन में जोश और प्रेरणा की कमी देखी जा सकती है।<br>• आत्मविश्वास का अभाव: चुनौतियों का सामना करने में हिचकिचाहट।"
+    };
+
+    const remedies = {
+        1: "<b>नंबर 1 (सूर्य - जल तत्व):</b> आत्मविश्वास की कमी और करियर में दिशा न मिल पाना।<br>• तांबे के लोटे से सूर्य देव को जल अर्पित करें।<br>• उत्तर दिशा में छोटा वाटर फाउंटेन रखें।<br>• लाल धागा दाहिनी कलाई पर बांधें।",
+        2: "<b>नंबर 2 (चंद्रमा - पृथ्वी तत्व):</b> मानसिक अस्थिरता और मां के साथ तनाव।<br>• चांदी के गिलास में पानी पिएं।<br>• पूर्णिमा का व्रत रखें या चंद्रमा को अर्घ्य दें।<br>• सफेद रुमाल रखें और मां का आशीर्वाद लें।",
+        3: "<b>नंबर 3 (गुरु - लकड़ी तत्व):</b> ज्ञान की कमी और एकाग्रता में समस्या।<br>• केसर का तिलक माथे पर लगाएं।<br>• गुरुवार को पीली वस्तुओं (दाल/केला) का दान करें।<br>• तुलसी का पौधा लगाएं और सेवा करें।",
+        4: "<b>नंबर 4 (राहु - लकड़ी तत्व):</b> अनुशासन की कमी और धन संचय में बाधा।<br>• कलाई पर तुलसी या लकड़ी की माला पहनें।<br>• सफाई कर्मचारियों को कुछ दान दें।<br>• घर के दक्षिण-पश्चिम कोने में भारी सामान रखें।",
+        5: "<b>नंबर 5 (बुध - पृथ्वी तत्व):</b> संवाद कौशल में कमजोरी और बिजनेस में नुकसान।<br>• गाय को हरी घास खिलाएं।<br>• हरे रंग के कपड़े अधिक पहनें।<br>• बुधवार को गणेश जी को दूर्वा अर्पित करें।",
+        6: "<b>नंबर 6 (शुक्र - धातु तत्व):</b> पारिवारिक सुख और विलासिता (Luxury) का अभाव।<br>• हाथ में सोने या चांदी का छल्ला पहनें।<br>• सफेद फूलों के पौधे लगाएं।<br>• परफ्यूम या इत्र का नियमित प्रयोग करें।",
+        7: "<b>नंबर 7 (केतु - धातु तत्व):</b> आध्यात्मिक जुड़ाव की कमी और निर्णय लेने में समस्या।<br>• कुत्तों को रोटी या बिस्किट खिलाएं।<br>• चांदी का कड़ा पहनें।<br>• भगवान गणेश की आराधना करें।",
+        8: "<b>नंबर 8 (शनि - पृथ्वी तत्व):</b> निर्णय लेने में देरी, आलस और आर्थिक संघर्ष।<br>• शनिवार को शनि मंदिर में सरसों तेल का दीपक जलाएं।<br>• नीलम या लोहे का छल्ला पहनें (परामर्श के बाद)।<br>• जरूरतमंदों और मजदूरों की मदद करें।",
+        9: "<b>नंबर 9 (मंगल - अग्नि तत्व):</b> साहस की कमी और क्रोध पर नियंत्रण न होना।<br>• हनुमान चालीसा का पाठ करें।<br>• लाल रंग का रुमाल अपने पास रखें।<br>• मंगलवार को लाल मसूर की दाल का दान करें।"
+    };
+
+    function autoTab(current, nextId, len) {
+        if (current.value.length >= len) {
+            current.value = current.value.slice(0, len);
+            if (nextId) document.getElementById(nextId).focus();
+        }
+    }
+
+    function createBoxes(id) {
+        const container = document.getElementById(id);
+        for (let i = 0; i < 10; i++) {
+            const div = document.createElement('div');
+            div.className = 'letter-box';
+            div.innerHTML = `<input type="text" maxlength="1" class="char-input" autocapitalize="characters" oninput="handleInput(this)" onkeydown="handleBack(event, this)"><div class="num-label"></div>`;
+            container.appendChild(div);
+        }
+    }
+    createBoxes('first-name-boxes'); createBoxes('middle-name-boxes'); createBoxes('last-name-boxes');
+
+    function handleInput(input) {
+        let char = input.value.toUpperCase();
+        input.value = char; 
+        input.nextElementSibling.innerText = chart[char] || "";
+        if (input.value.length === 1) {
+            const all = Array.from(document.querySelectorAll('.char-input'));
+            const next = all[all.indexOf(input) + 1];
+            if (next) next.focus();
+        }
+        updateSubTotals();
+    }
+
+    function handleBack(e, input) {
+        if (e.key === "Backspace" && input.value === "") {
+            const all = Array.from(document.querySelectorAll('.char-input'));
+            const prev = all[all.indexOf(input) - 1];
+            if (prev) prev.focus();
+        }
+    }
+
+    function updateSubTotals() {
+        const ids = ['first-name-boxes', 'middle-name-boxes', 'last-name-boxes'];
+        ids.forEach((id, i) => {
+            let t = 0;
+            document.getElementById(id).querySelectorAll('.num-label').forEach(l => { if(l.innerText) t += parseInt(l.innerText); });
+            document.getElementById('total' + (i+1)).innerText = "Total: " + t;
+        });
+    }
+
+    function getSingle(n) {
+        let s = n;
+        while (s > 9) s = String(s).split('').reduce((a, b) => parseInt(a) + parseInt(b), 0);
+        return s;
+    }
+
+    function calculate() {
+        const d = document.getElementById('day').value;
+        const m = document.getElementById('month').value;
+        const y = document.getElementById('year').value;
+        if(!d || !m || !y) { alert("कृपया जन्म तिथि (DOB) भरें!"); return; }
+
+        const driver = getSingle(parseInt(d));
+        const destiny = getSingle((d+m+y).split('').reduce((a,b)=>parseInt(a)+parseInt(b), 0));
+        let nameComp = 0;
+        document.querySelectorAll('.num-label').forEach(l => { if(l.innerText) nameComp += parseInt(l.innerText); });
+        const nameSingle = getSingle(nameComp);
+
+        document.querySelectorAll('.cell span').forEach(s => s.innerText = "");
+        const allNums = (d + m + y + driver + destiny).split('');
+        
+        let presentNumbers = new Set();
+        allNums.forEach(num => {
+            if(num !== '0') {
+                const target = document.getElementById('cell' + num);
+                if(target) {
+                    target.querySelector('span').innerText += num;
+                    presentNumbers.add(parseInt(num));
+                }
+            }
+        });
+
+        document.getElementById('resultBox').style.display = 'block';
+        document.getElementById('res-d').innerText = driver;
+        document.getElementById('res-b').innerText = destiny;
+        document.getElementById('res-name-comp').innerText = nameComp;
+        document.getElementById('res-n').innerText = nameSingle;
+        document.getElementById('pdf-btn').style.display = 'block';
+
+        const yogList = document.getElementById('yogList');
+        yogList.innerHTML = "";
+        let foundYog = false;
+        const check = (arr) => arr.every(num => presentNumbers.has(num));
+
+        if (check([4,5,6])) { yogList.innerHTML += '<span class="yog-item">✅ Golden Yog</span>'; foundYog = true; }
+        if (check([2,5,8])) { yogList.innerHTML += '<span class="yog-item">✅ Silver Yog</span>'; foundYog = true; }
+        if (check([9,5,1])) { yogList.innerHTML += '<span class="yog-item">✅ Symbol of success</span>'; foundYog = true; }
+        if (check([4,5,6,7])) { yogList.innerHTML += '<span class="yog-item">✅ Dhan Yog</span>'; foundYog = true; }
+        if (check([1,8,9])) { yogList.innerHTML += '<span class="yog-item">✅ Sarkari Naukri Yog</span>'; foundYog = true; }
+        if (check([4,5,7])) { yogList.innerHTML += '<span class="yog-item">✅ Santan Yog</span>'; foundYog = true; }
+        if (check([2,4,6])) { yogList.innerHTML += '<span class="yog-item">✅ Love Marriage Yog</span>'; foundYog = true; }
+        if (check([2,5,6,7])) { yogList.innerHTML += '<span class="yog-item">✅ Videsh Yatra Yog</span>'; foundYog = true; }
+        if (presentNumbers.has(5)) { yogList.innerHTML += '<span class="yog-item">✅ Business Yog</span>'; foundYog = true; }
+        document.getElementById('yogBox').style.display = foundYog ? 'block' : 'none';
+
+        // Impact Logic (New)
+        const impList = document.getElementById('impactList');
+        impList.innerHTML = "";
+        let impactFound = false;
+        for(let i=1; i<=9; i++){
+            if(!presentNumbers.has(i)){
+                impList.innerHTML += `<div class="impact-item">${impacts[i]}</div>`;
+                impactFound = true;
+            }
+        }
+        document.getElementById('impactBox').style.display = impactFound ? 'block' : 'none';
+
+        const remList = document.getElementById('remedyList');
+        remList.innerHTML = "";
+        let missingFound = false;
+        for(let i=1; i<=9; i++){
+            if(!presentNumbers.has(i)){
+                remList.innerHTML += `<div class="rem-item">${remedies[i]}</div>`;
+                missingFound = true;
+            }
+        }
+        document.getElementById('remedyBox').style.display = missingFound ? 'block' : 'none';
+        
+        document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearData() {
+        if(confirm("क्या आप सब कुछ क्लियर करना चाहते हैं?")) location.reload();
+    }
+
+    function generatePDF() {
+        const element = document.getElementById('pdf-container');
+        const pdfBtn = document.getElementById('pdf-btn');
+        const calcBtn = document.querySelector('.btn-calc');
+        const clearBtn = document.querySelector('.btn-clear');
+        pdfBtn.style.display = 'none';
+        calcBtn.style.display = 'none';
+        clearBtn.style.display = 'none';
+
+        const opt = {
+            margin:       [0.3, 0.3, 0.3, 0.3],
+            filename:     'Complete_Numerology_Report.pdf',
+            image:        { type: 'jpeg', quality: 1 },
+            html2canvas:  { 
+                scale: 2, 
+                scrollY: 0, 
+                windowWidth: document.documentElement.offsetWidth, 
+                windowHeight: document.documentElement.offsetHeight,
+                useCORS: true 
+            },
+            jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' },
+            pagebreak:    { mode: ['css', 'legacy'] }
+        };
+
+        html2pdf().set(opt).from(element).save().then(() => {
+            pdfBtn.style.display = 'block';
+            calcBtn.style.display = 'block';
+            clearBtn.style.display = 'block';
+        }).catch(err => {
+            console.error("PDF generation failed:", err);
+            pdfBtn.style.display = 'block';
+        });
+    }
+</script>
+
+</body>
+</html>
